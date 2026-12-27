@@ -1,0 +1,29 @@
+--- a/anomaly_detection/Representation.py
++++ b/anomaly_detection/Representation.py
+@@ -105,7 +105,7 @@
+ 
+         distances = torch.tensor(distances)
+         min_dist, min_idx = torch.min(distances, dim=0)
+-        M_best = Ms[min_idx].clone().detach()
++        M_best = torch.from_numpy(Ms[min_idx])
+ 
+         # Optional: project query patches to key
+         # transport_plan = ot.emd(a, b, Ms[min_idx])
+--- a/memory_usage.py
++++ b/memory_usage.py
+@@ -26,4 +26,4 @@
+         mem_info = pynvml.nvmlDeviceGetMemoryInfo(handle)
+         return mem_info.used / mem_info.total * 100
+     else:
+-        return None
++        return 0.0
+--- a/store_memory_data.py
++++ b/store_memory_data.py
+@@ -85,7 +85,6 @@
+                 [
+                     transforms.Resize(256),
+                     transforms.CenterCrop(224),
+-                    transforms.ToTensor(),
+                     transforms.Normalize(
+                         mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]
+                     ),
