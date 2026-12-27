@@ -161,7 +161,7 @@ All runs on the CPU (3 cores, 24 GB). They were made after the verdict and do no
 
 **`main.py` with these edits**, default configuration, `soldering_2`: AUROC 0.92, best F1 0.855, threshold rates TPR 0.893 and TNR 0.824, 80 minutes on 3 cores of a busy computer. The scores (14,560 frames) have a correlation of 0.9997 with those of the earlier patch (largest difference 3.5%) and 0.9999 with `docker/fast_eval.py` (1.5%). With the labels aligned per episode they give 92.39 / 85.90.
 
-**Missing modules.** They are not in the repository (one branch, one commit), in issues or pull requests (none), or in other public GitHub code (code search). With the two imports and the two lines in `threshold_mapping` deleted, and without placeholders, `eval.py` can be imported.
+**Missing modules.** They are not in the repository (one branch, all 9 commits checked), in issues or pull requests (none), or in other public GitHub code (code search). With the two imports and the two lines in `threshold_mapping` deleted, and without placeholders, `eval.py` can be imported.
 
 **Optimal transport with the authors' function** (`docker/ot_check.py`; DINOv2, memory from a random half of the 50 expert episodes, every 8th test frame, 1830 frames). `compute_ot_distance` uses an exact solver (`ot.emd2`) and the plain Euclidean cost, not the cost of eq. (1), which is scaled by the standard deviation. A second loop, ours, uses the same solver with the scaled cost. The expectation was written before the run: about 89.3 / 80.0 for the authors' function and 85.8 / 76.8 for the scaled cost.
 
