@@ -1,0 +1,21 @@
+CRITERION (written 2026-12-27 before any scoring run; not to be changed afterwards)
+
+Target: Table I of arXiv 2604.13788, column "Representation (ours)", before thresholding, in %:
+  Real-pi soldering (repo task soldering_2):  AUROC 86.72, F1@Opt 78.29
+  BotFails (mean of the 10 tasks):            AUROC 70.50, F1@Opt 62.90
+
+Encoders: the paper says "resnet18 or dinoV2" without saying which one Table I uses.
+  Both are run: resnet18 (default of src/cfgs/config.yaml) and dinoV2, distance_type=euclidean (shipped default).
+Labels: frame i of episode e is compared with label i of episode e (aligned per episode, common length).
+  AUROC and F1@Opt are computed with my own code from the saved scores, one value per task over all
+  its frames, then averaged over tasks for BotFails. The authors' plot/compute_threshold_score.py is
+  run too and its numbers are reported beside mine.
+
+A (Real-pi):  |AUROC - 86.72| <= 3.0 and |F1 - 78.29| <= 3.0
+B (BotFails): |mean AUROC - 70.50| <= 3.0 and |mean F1 - 62.90| <= 3.0, all 10 tasks
+PASS = A and B hold with the same encoder. Anything else is FAIL (each part is reported).
+
+Not part of the verdict, only reported: threshold results (Fig. 5 has bars only; read by eye:
+Real-pi, Representation, CP time: TPR ~75, TNR ~80, Acc ~77, W.Acc ~79; CP t&s: TPR ~94, TNR ~91, Acc ~92, W.Acc ~92),
+other distance types, the authors' script numbers, the semantic filter.
+Sun Dec 27 12:10:35 AM CET 2026
